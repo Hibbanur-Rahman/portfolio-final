@@ -1,111 +1,130 @@
-import React from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
-import { ThemeProvider } from "@/components/theme-provider";
-import { ModeToggle } from "@/components/mode-toggle";
+import { Menu, X, Moon, Sun } from "lucide-react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { ThemeProvider, useTheme } from "@/components/theme-provider";
 import Hero from "@/components/sections/Hero";
 import Experience from "@/components/sections/Experience";
 import Education from "@/components/sections/Education";
 import Skills from "@/components/sections/Skills";
-import Projects from "@/components/sections/Projects";
+import FeaturedProjects, { ProjectDirectory, ProjectDetail } from "@/components/sections/Projects";
+import { BlogDirectory, BlogPost, LatestPosts } from "@/components/Blog";
 import GithubActivity from "@/components/sections/GithubActivity";
 import Contact from "@/components/sections/Contact";
+import PageHeading, { NotFound } from "@/components/PageHeading";
+import "./portfolio.css";
 
-function App() {
+function Header() {
+  const [open, setOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const { pathname, hash } = useLocation();
+  const onHome = pathname === "/" && !hash;
+  const menuButton = useRef(null);
+  const dark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const close = () => setOpen(false);
+
   return (
-   
-      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-         <Analytics/>
-        <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20 poppins-regular">
-          <header className="fixed top-0 w-full border-b border-border/40 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 z-50 flex justify-center">
-            <div className="w-full md:w-11/12 flex h-16 items-center justify-between max-w-7xl md:px-0 px-6">
-              <span className="font-bold text-xl bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                HR.
-              </span>
-              <div className="flex items-center gap-6">
-                <nav className="hidden md:flex gap-8">
-                  <a
-                    href="#about"
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
-                  >
-                    About
-                    <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-center"></span>
-                  </a>
-                  <a
-                    href="#experience"
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
-                  >
-                    Experience
-                    <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-center"></span>
-                  </a>
-                  <a
-                    href="#education"
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
-                  >
-                    Education
-                    <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-center"></span>
-                  </a>
-                  <a
-                    href="#skills"
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
-                  >
-                    Skills
-                    <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-center"></span>
-                  </a>
-                  <a
-                    href="#projects"
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
-                  >
-                    Projects
-                    <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-center"></span>
-                  </a>
-                  <a
-                    href="#github-activity"
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
-                  >
-                    Activity
-                    <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-center"></span>
-                  </a>
-                  <a
-                    href="#contact"
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
-                  >
-                    Contact
-                    <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-center"></span>
-                  </a>
-                </nav>
-                <ModeToggle />
-              </div>
-            </div>
-          </header>
-
-          <main className="pt-16 w-full flex justify-center items-center">
-            <div className="w-full md:w-11/12 max-w-7xl mx-auto md:px-0 px-6">
-              <Hero />
-              <Experience />
-              <Education />
-              <Skills />
-              <Projects />
-              <GithubActivity />
-              <Contact />
-            </div>
-          </main>
-
-          <footer className="border-t border-border/40 bg-muted/30">
-            <div className="container py-8 text-center">
-              <div className="flex items-center justify-center gap-2 mb-4">
-                <span className="font-bold text-lg bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                  HR.
-                </span>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                © 2025 Hibbanur Rahman. All rights reserved.
-              </p>
-            </div>
-          </footer>
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        close();
+        menuButton.current?.focus();
+      }
+    }}>
+      <div className="site-width header-inner">
+        <Link to="/" className="brand" onClick={close}>
+          <img className="brand-mark" src="/favicon.svg" alt="" width="36" height="36" />
+          <span>Hibbanur Rahman</span>
+        </Link>
+        <nav id="site-nav" className={open ? "site-nav is-open" : "site-nav"} aria-label="Main navigation">
+          <Link to="/" aria-current={onHome ? "page" : undefined} onClick={close}>Home</Link>
+          <NavLink to="/projects" onClick={close}>Projects</NavLink>
+          <NavLink to="/blog" onClick={close}>Blog</NavLink>
+          <Link to="/#experience" aria-current={pathname === "/" && hash === "#experience" ? "location" : undefined} onClick={close}>Experience</Link>
+          <Link to="/#github-activity" aria-current={pathname === "/" && hash === "#github-activity" ? "location" : undefined} onClick={close}>GitHub</Link>
+          <Link className="mobile-contact" to="/#contact" onClick={close}>Contact</Link>
+        </nav>
+        <div className="header-actions">
+          <button type="button" className="icon-button" aria-label={dark ? "Use light theme" : "Use dark theme"} onClick={() => setTheme(dark ? "light" : "dark")}>
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <Link className="site-button header-contact" to="/#contact" onClick={close}>Get in touch</Link>
+          <button type="button" ref={menuButton} className="icon-button menu-button" aria-label={open ? "Close navigation" : "Open navigation"} aria-controls="site-nav" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X size={21} /> : <Menu size={21} />}
+          </button>
         </div>
-      </ThemeProvider>
- 
+      </div>
+    </header>
   );
 }
 
-export default App;
+function RoutePosition() {
+  const { pathname, hash, key } = useLocation();
+  const previous = useRef(null);
+  const fragmentNavigation = hash ? key : null;
+
+  useLayoutEffect(() => {
+    const isNavigation = previous.current !== null && previous.current !== pathname + hash;
+    previous.current = pathname + hash;
+
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
+      if (isNavigation && target) {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if (isNavigation) document.getElementById("main-content")?.focus({ preventScroll: true });
+    }
+  }, [pathname, hash, fragmentNavigation]);
+
+  return null;
+}
+
+function Home() {
+  return (
+    <>
+      <PageHeading title="Hibbanur Rahman | Full-Stack Software Engineer" path="/" />
+      <Hero />
+      <FeaturedProjects />
+      <GithubActivity />
+      <LatestPosts />
+      <Experience />
+      <Skills />
+      <Education />
+      <Contact />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      <Analytics />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header />
+      <main id="main-content" className="site-width" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<ProjectDirectory />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="/blog" element={<BlogDirectory />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <RoutePosition />
+      <footer className="site-footer">
+        <div className="site-width footer-inner">
+          <span>© {new Date().getFullYear()} Hibbanur Rahman</span>
+          <nav aria-label="Footer">
+            <Link to="/projects">Projects</Link>
+            <Link to="/blog">Blog</Link>
+            <Link to="/#contact">Contact</Link>
+          </nav>
+        </div>
+      </footer>
+    </ThemeProvider>
+  );
+}
