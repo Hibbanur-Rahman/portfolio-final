@@ -1,6 +1,6 @@
 import { ExternalLink, Github, Search, X } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import PageHeading, { NotFound } from "@/components/PageHeading";
+import { NotFound } from "@/components/PageHeading";
 import { projects } from "@/data/projects";
 
 const categories = ["All", "Web apps", "Mobile", "Websites", "Dev tools"];
@@ -75,7 +75,6 @@ export function ProjectDirectory() {
 
   return (
     <section className="directory">
-      <PageHeading title="Projects | Hibbanur Rahman" description="Browse Hibbanur Rahman’s full-stack projects across web, mobile, commerce, and developer tooling." path="/projects" />
       <header className="page-intro">
         <p className="eyebrow">Portfolio</p>
         <h1>Projects<span>.</span></h1>
@@ -115,7 +114,6 @@ export function ProjectDetail() {
 
   return (
     <article className="project-detail">
-      <PageHeading title={`${project.title} | Hibbanur Rahman`} path={`/projects/${slug}`} description={project.description} />
       <header className="page-intro">
         <Link className="back-link" to="/projects">All projects</Link>
         <p className="eyebrow">{project.categories.join(" · ")}</p>

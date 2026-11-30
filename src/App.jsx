@@ -85,7 +85,6 @@ function RoutePosition() {
 function Home() {
   return (
     <>
-      <PageHeading title="Hibbanur Rahman | Full-Stack Software Engineer" path="/" />
       <Hero />
       <FeaturedProjects />
       <GithubActivity />
@@ -101,6 +100,7 @@ function Home() {
 export default function App() {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      <PageHeading />
       <Analytics />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />

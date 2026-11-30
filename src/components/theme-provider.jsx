@@ -13,9 +13,12 @@ export function ThemeProvider({
   storageKey = "vite-ui-theme",
   ...props
 }) {
-  const [theme, setTheme] = useState(
-    () => (localStorage.getItem(storageKey) ) || defaultTheme
-  )
+  const [theme, setTheme] = useState(defaultTheme)
+
+  useEffect(() => {
+    const saved = localStorage.getItem(storageKey)
+    if (saved === "light" || saved === "dark" || saved === "system") setTheme(saved)
+  }, [storageKey])
 
   useEffect(() => {
     const root = window.document.documentElement

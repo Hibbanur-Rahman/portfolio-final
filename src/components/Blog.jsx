@@ -1,6 +1,6 @@
 import { Blocks, BookOpen, Database, Smartphone } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import PageHeading, { NotFound } from "@/components/PageHeading";
+import { NotFound } from "@/components/PageHeading";
 import { posts } from "@/data/posts";
 import { projects } from "@/data/projects";
 
@@ -56,7 +56,6 @@ export function LatestPosts() {
 export function BlogDirectory() {
   return (
     <section className="directory">
-      <PageHeading title="Blog | Hibbanur Rahman" description="Engineering notes from Hibbanur Rahman on system design, mobile development, and developer tooling." path="/blog" />
       <header className="page-intro">
         <p className="eyebrow">Blog</p>
         <h1>Engineering notes<span>.</span></h1>
@@ -75,7 +74,6 @@ export function BlogPost() {
   const related = projects.find((project) => project.slug === post.project);
   return (
     <article className="article-page">
-      <PageHeading title={`${post.title} | Hibbanur Rahman`} path={`/blog/${slug}`} description={post.summary} type="article" />
       <header className="page-intro">
         <Link className="back-link" to="/blog">All articles</Link>
         <p className="eyebrow">{post.topic} · {readingTime(post)} min read</p>
