@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail, Phone } from "lucide-react";
+import { SiX } from "react-icons/si";
 
 const email = "hibbanrahmanhyt@gmail.com";
 
@@ -21,6 +22,8 @@ export default function Contact() {
           <a href="tel:+919973152523"><Phone size={17} /> +91 99731 52523</a>
           <a href="https://www.linkedin.com/in/hibbanur-rahman/"><Linkedin size={17} /> LinkedIn</a>
           <a href="https://github.com/Hibbanur-Rahman"><Github size={17} /> GitHub</a>
+          <a href="https://x.com/hibbanur_rahman"><SiX size={17} aria-hidden="true" /> Twitter / X</a>
+          <a href="https://www.instagram.com/hibbanur_rahman/"><Instagram size={17} aria-hidden="true" /> Instagram</a>
         </div>
       </div>
       <form className="contact-form" onSubmit={composeEmail}>

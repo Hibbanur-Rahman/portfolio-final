@@ -6,7 +6,7 @@ Allow: /
 Disallow: /api/
 
 # Sitemap location
-Sitemap: https://hibban.in/sitemap.xml
+Sitemap: https://www.hibban.in/sitemap.xml
 
 # Crawl delay (optional - helps prevent server overload)
 Crawl-delay: 10

@@ -1,4 +1,6 @@
-import { Download, Github, Linkedin, MapPin } from "lucide-react";
+import { Download, Github, Instagram, Linkedin, MapPin } from "lucide-react";
+import { SiX } from "react-icons/si";
+import { Link } from "react-router-dom";
 import portrait from "@/assets/images/hibban_photo.jpg";
 import resume from "@/assets/files/Resume.pdf";
 
@@ -6,28 +8,29 @@ export default function Hero() {
   return (
     <section id="about" className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="eyebrow">Software Engineer <span aria-hidden="true">/</span> Full Stack Developer</p>
-        <h1 id="hero-title">Hibbanur<br /><span>Rahman.</span></h1>
-        <p className="hero-description">I build web, mobile, and desktop applications, from e-commerce storefronts to the tools teams use to manage inventory and logistics.</p>
+        <p className="eyebrow">Hi, I’m Hibbanur Rahman</p>
+        <h1 id="hero-title">Software for<br /> the <em>real world.</em></h1>
+        <p className="hero-description">I’m a full-stack engineer building web, mobile, and desktop software, from online storefronts to the systems that keep warehouses moving.</p>
         <div className="action-row">
-          <a className="site-button primary" href="#projects">Explore my work</a>
-          <a className="site-button" href={resume} download="Hibbanur-Rahman-Resume.pdf"><Download size={16} /> Resume</a>
+          <Link className="site-button primary" to="/projects">Explore projects</Link>
+          <a className="site-button" href={resume} download="Hibbanur-Rahman-Resume.pdf"><Download size={16} /> Résumé</a>
         </div>
         <div className="hero-meta">
-          <span><MapPin size={16} /> Hyderabad, India</span>
-          <a href="https://github.com/Hibbanur-Rahman" aria-label="GitHub"><Github size={19} /></a>
-          <a href="https://www.linkedin.com/in/hibbanur-rahman/" aria-label="LinkedIn"><Linkedin size={19} /></a>
+          <a href="https://github.com/Hibbanur-Rahman"><Github size={17} /> GitHub</a>
+          <a href="https://www.linkedin.com/in/hibbanur-rahman/"><Linkedin size={17} /> LinkedIn</a>
+          <a href="https://x.com/hibbanur_rahman"><SiX size={17} aria-hidden="true" /> Twitter / X</a>
+          <a href="https://www.instagram.com/hibbanur_rahman/"><Instagram size={17} aria-hidden="true" /> Instagram</a>
         </div>
       </div>
-      <div className="portrait-frame">
+      <figure className="portrait-frame">
         <div className="portrait-mat">
-          <img src={portrait} alt="Portrait of Hibbanur Rahman" width="1147" height="1065" fetchPriority="high" />
+          <img src={portrait} alt="Hibbanur Rahman" width="1147" height="1065" fetchPriority="high" />
         </div>
-        <div className="portrait-caption">
-          <span className="caption-dot" aria-hidden="true" />
-          <span>Software Engineer at <strong>Alt-Switch</strong></span>
-        </div>
-      </div>
+        <figcaption className="portrait-caption">
+          <div><strong>Software Engineer</strong><span>Alt-Switch Software Services</span></div>
+          <span className="portrait-location"><MapPin size={15} /> Hyderabad, India</span>
+        </figcaption>
+      </figure>
     </section>
   );
 }
