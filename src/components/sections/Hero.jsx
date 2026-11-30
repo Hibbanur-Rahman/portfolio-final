@@ -9,7 +9,7 @@ export default function Hero() {
     <section id="about" className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow">Hi, I’m Hibbanur Rahman</p>
-        <h1 id="hero-title">Software for<br /> the <em>real world.</em></h1>
+        <h1 id="hero-title">Full-stack<br /> <em>developer.</em></h1>
         <p className="hero-description">I’m a full-stack engineer building web, mobile, and desktop software, from online storefronts to the systems that keep warehouses moving.</p>
         <div className="action-row">
           <Link className="site-button primary" to="/projects">Explore projects</Link>
