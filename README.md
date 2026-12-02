@@ -1,5 +1,9 @@
 # React + Vite
 
+## GitHub activity
+
+The portfolio shows the past year of GitHub contributions, including the daily calendar, total, and streaks. To use GitHub's GraphQL API, set `GITHUB_TOKEN` in `.env.local` for Vite or in the project environment variables on Vercel. Use a token with only public access for the public portfolio. Keep it server-side and omit the `VITE_` prefix. The endpoint uses the public contribution feed when the token is absent or the GraphQL request fails.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

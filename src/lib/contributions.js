@@ -15,7 +15,8 @@ export function parseContributions(payload) {
   }
   if (!days.size) throw new Error("No valid contribution days");
   const sorted = [...days.values()].sort((a, b) => a.time - b.time);
-  if (sorted.at(-1).time - sorted[0].time > 366 * DAY) throw new Error("Unexpected contribution range");
+  // The rolling-year feed can include the start of its first calendar week.
+  if (sorted.at(-1).time - sorted[0].time > (366 + 6) * DAY) throw new Error("Unexpected contribution range");
   return sorted;
 }
 

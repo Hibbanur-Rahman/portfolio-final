@@ -88,12 +88,15 @@ function ActivityPanel({ days }) {
   return (
     <div className="activity-panel">
       <dl className="activity-metrics">
-        {metrics.map(({ label, value, icon: Icon, period }) => (
-          <div key={label} className="activity-metric">
-            <dt><span className="metric-icon" aria-hidden="true"><Icon size={19} /></span>{label}</dt>
-            <dd><strong>{value === null ? "—" : number.format(value)}</strong><span>{value === null ? "Awaiting recent data" : period}</span></dd>
-          </div>
-        ))}
+        {metrics.map(({ label, value, icon, period }) => {
+          const Icon = icon;
+          return (
+            <div key={label} className="activity-metric">
+              <dt><span className="metric-icon" aria-hidden="true"><Icon size={19} /></span>{label}</dt>
+              <dd><strong>{value === null ? "—" : number.format(value)}</strong><span>{value === null ? "Awaiting recent data" : period}</span></dd>
+            </div>
+          );
+        })}
       </dl>
       <ContributionCalendar days={days} />
     </div>
@@ -106,20 +109,25 @@ export default function GithubActivity() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const timeout = AbortSignal.timeout(10_000);
-    const signal = AbortSignal.any([controller.signal, timeout]);
-    fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, { signal })
+    const timeout = setTimeout(() => controller.abort(), 15_000);
+    let active = true;
+    fetch("/api/github-activity", { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Unable to fetch contributions");
         return response.json();
       })
       .then((payload) => {
-        if (!controller.signal.aborted) setActivity({ status: "ready", days: parseContributions(payload) });
+        if (active) setActivity({ status: "ready", days: parseContributions(payload) });
       })
       .catch(() => {
-        if (!controller.signal.aborted) setActivity({ status: "error" });
-      });
-    return () => controller.abort();
+        if (active) setActivity({ status: "error" });
+      })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
   }, [attempt]);
 
   return (
