@@ -26,5 +26,13 @@ export default defineConfig(({ isPreview, mode }) => ({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        assetFileNames: ({ names }) =>
+          names.includes("Resume.pdf") ? "assets/Resume.pdf" : "assets/[name]-[hash][extname]",
+      },
+    },
+  },
   assetsInclude: ["**/*.zip"]
 }));

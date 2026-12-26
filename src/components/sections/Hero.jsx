@@ -13,7 +13,7 @@ export default function Hero() {
         <p className="hero-description">I’m a full-stack engineer building web, mobile, and desktop software, from online storefronts to the systems that keep warehouses moving.</p>
         <div className="action-row">
           <Link className="site-button primary" to="/projects">Explore projects</Link>
-          <a className="site-button" href={resume} download="Hibbanur-Rahman-Resume.pdf"><Download size={16} /> Résumé</a>
+          <a className="site-button" href={resume} download="Resume.pdf"><Download size={16} /> Résumé</a>
         </div>
         <div className="hero-meta">
           <a href="https://github.com/Hibbanur-Rahman"><Github size={17} /> GitHub</a>
