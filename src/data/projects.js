@@ -1,3 +1,4 @@
+import leadAiImg from '@/assets/project-previews/leadai.svg';
 import MongoDbVisulaizerImg from '@/assets/project-previews/mongodb-visualizer-npm.webp';
 import TripSmartImg from '@/assets/project-previews/trip-smart.webp';
 import projectImg1 from '@/assets/project-previews/projectImg-1.webp';
@@ -16,6 +17,31 @@ import milliTrustImg from '@/assets/project-previews/millitrust.webp';
 import instiErpImg from '@/assets/project-previews/instierp.webp';
 import VertevImg from '@/assets/project-previews/vertev.webp';
 export const projects = [
+  {
+    slug: "leadai",
+    categories: ["Web apps", "Websites"],
+    title: "LeadAI – AI-Powered Lead Management & Sales Automation CRM",
+    description:
+      "I built LeadAI for Slikk AI to help sales teams capture leads, score opportunities and follow up by email or SMS. AI agents handle routine conversations and bring in a teammate when needed.",
+    image: leadAiImg,
+    imageAlt: "Slikk AI agent controls for website chat, lead qualification, chat summaries and follow-ups",
+    link: "https://service.slikk.ai",
+    dashboard: "https://os.slikk.ai",
+    features: [
+      "Built the marketing site and sales dashboard with Next.js 16, React 19, Tailwind CSS and shadcn/ui, backed by an Express API written in TypeScript.",
+      "Created a shared interface for Claude, OpenAI, Gemini and Ollama with tool calling, per-workspace settings and token tracking for billing.",
+      "Developed agents that qualify and score leads, recommend next steps and hand conversations to a person when a lead needs help.",
+      "Built Business Brain, a retrieval-augmented generation (RAG) system that splits PDF, DOCX and XLSX files into chunks, embeds them and retrieves relevant passages with MongoDB Vector Search. It flags questions the documents leave unanswered.",
+      "Combined Twilio SMS and two-way SendGrid email in a live inbox using Socket.IO. Added Google Calendar booking and Firebase push notifications.",
+      "Built a MongoDB job queue that recovers after crashes using atomic claims, heartbeat locks and retries with exponential backoff for follow-ups and AI tasks.",
+      "Protected the API with JWT authentication, role-based access control, workspace isolation and rate limiting.",
+    ],
+    technologies: [
+      "Next.js", "Node.js", "TypeScript", "MongoDB", "React", "Express.js",
+      "Tailwind CSS", "shadcn/ui", "RAG", "MongoDB Vector Search", "Claude",
+      "OpenAI", "Gemini", "Ollama", "Socket.IO", "Twilio", "SendGrid", "Google Calendar", "Firebase",
+    ],
+  },
   {
     slug: "instierp",
     categories: ["Web apps", "Mobile"],

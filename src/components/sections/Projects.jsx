@@ -120,7 +120,8 @@ export function ProjectDetail() {
         <h1>{project.title}</h1>
         <p className="muted">{project.description}</p>
         <div className="action-row">
-          {project.link && <a className="site-button primary" href={project.link} target="_blank" rel="noreferrer"><ExternalLink size={16} /> Open project</a>}
+          {project.link && <a className="site-button primary" href={project.link} target="_blank" rel="noreferrer"><ExternalLink size={16} /> {project.dashboard ? "Landing page" : "Open project"}</a>}
+          {project.dashboard && <a className="site-button" href={project.dashboard} target="_blank" rel="noreferrer"><ExternalLink size={16} /> Dashboard</a>}
           {project.github && <a className="site-button" href={project.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>}
         </div>
       </header>
@@ -128,11 +129,11 @@ export function ProjectDetail() {
         <div className="project-media detail-media">
           <div className="project-window">
             <div className="window-bar" aria-hidden="true"><i /><i /><i /></div>
-            <img src={project.image} alt={`Screenshot of ${project.title}`} decoding="async" />
+            <img src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} decoding="async" />
           </div>
         </div>
         <figcaption className="screenshot-caption">
-          <a className="back-link" href={project.image} target="_blank" rel="noreferrer">Open full screenshot</a>
+          <a className="back-link" href={project.image} target="_blank" rel="noreferrer">Open full preview</a>
         </figcaption>
       </figure>
       <div className="detail-columns">
