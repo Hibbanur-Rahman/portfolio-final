@@ -301,6 +301,11 @@ details li + li, .detail-list li + li { margin-top: .4rem; }
 .detail-media { border-radius: 14px; border: 1px solid var(--stroke); padding-inline: clamp(.85rem, 5vw, 4rem); }
 .screenshot-caption { margin-top: .55rem; font-size: .9rem; text-align: right; }
 .screenshot-caption .back-link { margin: 0; }
+.admin-preview { margin-top: 1rem; border: 1px solid var(--stroke); border-radius: 14px; background: var(--raised); }
+.admin-preview summary { padding: 1rem; cursor: pointer; font-weight: 600; }
+.admin-preview a { display: block; text-align: right; font-size: .9rem; }
+.admin-preview img { display: block; width: 100%; }
+.admin-preview .back-link { margin: .75rem 1rem; }
 .detail-columns { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.75rem; padding-block: 2rem 0; }
 .detail-columns h2 { margin-bottom: .75rem; }
 .detail-list { color: var(--soft); }

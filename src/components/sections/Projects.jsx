@@ -136,6 +136,15 @@ export function ProjectDetail() {
           <a className="back-link" href={project.image} target="_blank" rel="noreferrer">Open full preview</a>
         </figcaption>
       </figure>
+      {project.adminImage && (
+        <details className="admin-preview">
+          <summary>Admin dashboard preview</summary>
+          <a href={project.adminImage} target="_blank" rel="noreferrer">
+            <img src={project.adminImage} alt={project.adminImageAlt} loading="lazy" decoding="async" />
+            <span className="back-link">Open full dashboard preview</span>
+          </a>
+        </details>
+      )}
       <div className="detail-columns">
         <section>
           <h2>Key features</h2>

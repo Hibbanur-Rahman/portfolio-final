@@ -1,3 +1,5 @@
+import chashmartzImg from '@/assets/project-previews/chashmartz.png';
+import chashmartzAdminImg from '@/assets/project-previews/chashmartz-admin.png';
 import growMoreSafetyImg from '@/assets/project-previews/grow-more-safety.png';
 import leadAiImg from '@/assets/project-previews/leadai.png';
 import MongoDbVisulaizerImg from '@/assets/project-previews/mongodb-visualizer-npm.webp';
@@ -18,6 +20,27 @@ import milliTrustImg from '@/assets/project-previews/millitrust.webp';
 import instiErpImg from '@/assets/project-previews/instierp.webp';
 import VertevImg from '@/assets/project-previews/vertev.webp';
 export const projects = [
+  {
+    slug: "chashmartz",
+    categories: ["Web apps", "Websites"],
+    title: "Chashmartz: Eyewear E-Commerce Platform",
+    description:
+      "I built the customer storefront and admin dashboard for Chashmartz. Shoppers can find frames and choose lenses at checkout, while staff track prescriptions, stock, orders and returns.",
+    image: chashmartzImg,
+    imageAlt: "Chashmartz storefront with eyewear categories and collections for men, women and kids",
+    adminImage: chashmartzAdminImg,
+    adminImageAlt: "Chashmartz admin dashboard showing orders, payments, inventory and lens availability",
+    link: "https://www.chashmartz.com/",
+    features: [
+      "Built the storefront in Next.js with product search, category navigation and collections for men, women and kids across eyeglasses, sunglasses and contact lenses.",
+      "Connected wishlists and the shopping cart to a checkout flow where customers select lenses for their frames. The admin dashboard flags orders awaiting a prescription.",
+      "Built catalog tools for managing categories, publishing draft products and configuring which lens options appear at checkout.",
+      "Tracked inventory by SKU, including stock movements, low-stock alerts, sold-out items and the retail value of stock on hand.",
+      "Created an order management workflow for reviewing purchases, tracking fulfillment, handling returns and checking payment and refund status.",
+      "Built sales reports showing revenue, average order value and bestsellers alongside 30-day payment totals and recent transaction failures.",
+    ],
+    technologies: ["Next.js", "Node.js", "Express.js", "shadcn/ui", "TypeScript", "MongoDB"],
+  },
   {
     slug: "grow-more-safety",
     categories: ["Web apps", "Websites"],
