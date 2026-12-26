@@ -1,4 +1,5 @@
-import leadAiImg from '@/assets/project-previews/leadai.svg';
+import growMoreSafetyImg from '@/assets/project-previews/grow-more-safety.png';
+import leadAiImg from '@/assets/project-previews/leadai.png';
 import MongoDbVisulaizerImg from '@/assets/project-previews/mongodb-visualizer-npm.webp';
 import TripSmartImg from '@/assets/project-previews/trip-smart.webp';
 import projectImg1 from '@/assets/project-previews/projectImg-1.webp';
@@ -17,6 +18,25 @@ import milliTrustImg from '@/assets/project-previews/millitrust.webp';
 import instiErpImg from '@/assets/project-previews/instierp.webp';
 import VertevImg from '@/assets/project-previews/vertev.webp';
 export const projects = [
+  {
+    slug: "grow-more-safety",
+    categories: ["Web apps", "Websites"],
+    title: "Grow More Safety Institute: Safety Training LMS",
+    description:
+      "I built a learning management system for NEBOSH, IOSH and other safety courses. Students can request enrollment, attend trainer-led classes, take exams and access their certificates in one place.",
+    image: growMoreSafetyImg,
+    link: "https://www.growmoresafety.com/",
+    features: [
+      "I built the student, trainer and admin interfaces with React.js and developed the API with Node.js and Express.js.",
+      "I used MongoDB to store course, enrollment and assessment records and Cloudinary to upload, organize and deliver course assets.",
+      "Students browse courses and submit enrollment requests. Administrators review and approve each request before the student joins a class.",
+      "Administrators manage courses, batches, trainers and students from a dashboard that tracks enrollment and course completion.",
+      "Trainers teach classes and assign quizzes to check students’ understanding throughout the course.",
+      "Students complete assessments, practice with mock tests and check exam dates before taking their exams.",
+      "Students can access their course certificates, and visitors can verify certificates on the public website.",
+    ],
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Cloudinary"],
+  },
   {
     slug: "leadai",
     categories: ["Web apps", "Websites"],

@@ -32,7 +32,7 @@ function ProjectCard({ project, heading: Heading = "h3" }) {
           <Heading>{project.title}</Heading>
           <p className="muted">{project.description}</p>
           <ul className="chips" aria-label="Technologies">
-            {project.technologies.slice(0, 3).map((tech) => <li key={tech}>{tech}</li>)}
+            {project.technologies.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
         </div>
       </Link>
