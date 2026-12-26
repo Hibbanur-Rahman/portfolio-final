@@ -1,3 +1,4 @@
+import khatSendImg from '@/assets/images/khatsend.png';
 import chashmartzImg from '@/assets/project-previews/chashmartz.png';
 import chashmartzAdminImg from '@/assets/project-previews/chashmartz-admin.png';
 import growMoreSafetyImg from '@/assets/project-previews/grow-more-safety.png';
@@ -20,6 +21,26 @@ import milliTrustImg from '@/assets/project-previews/millitrust.webp';
 import instiErpImg from '@/assets/project-previews/instierp.webp';
 import VertevImg from '@/assets/project-previews/vertev.webp';
 export const projects = [
+  {
+    slug: "khatsend",
+    categories: ["Dev tools", "Web apps"],
+    title: "KhatSend: Transactional Email Infrastructure",
+    description:
+      "I built KhatSend so developers can send email from their own domains and trace each message from submission to delivery. A shared dashboard tracks messages sent through the REST API, Node.js SDK and SMTP.",
+    image: khatSendImg,
+    imageAlt: "KhatSend homepage introducing custom-domain email and developer integrations",
+    link: "https://www.khatsend.in/",
+    features: [
+      "Built a domain setup flow that generates DKIM keys, configures a bounce subdomain and checks DNS records for DKIM, SPF and DMARC. Once verified, a domain can send from any address without separate sender registration.",
+      "Unified REST and SMTP submissions in one delivery pipeline. The typed Node.js SDK returns structured errors, respects Retry-After headers and reuses idempotency keys to prevent duplicate sends during retries.",
+      "Added reusable templates with variable substitution, batch requests for up to 100 emails and scheduled sends that developers can cancel before dispatch.",
+      "Built a delivery log with a timeline for each recipient, HTML previews and raw message headers so developers can investigate failed deliveries.",
+      "Signed webhook events with HMAC and added automatic retries over 24 hours. Developers can inspect individual attempts and replay events from the dashboard.",
+      "Implemented test keys that simulate bounces and complaints without delivering email. In live mode, the platform automatically suppresses addresses after hard bounces or complaints.",
+      "Separated API key permissions and SMTP credentials from team access, with distinct owner, admin, developer and viewer roles.",
+    ],
+    technologies: ["REST API", "Node.js", "SMTP", "TypeScript", "DNS", "DKIM", "SPF", "DMARC", "HMAC", "Webhooks", "RBAC"],
+  },
   {
     slug: "chashmartz",
     categories: ["Web apps", "Websites"],
